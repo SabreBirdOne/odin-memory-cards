@@ -1,0 +1,28 @@
+This app is a game of memory cards.
+
+Game begins with a card deck of N cards. 
+
+Player will pick 1 card at a time.
+- When player picks a card, the card deck shuffles.
+- If player picks a new card, they earn 1 point to current score.
+- If player picks a previously picked card, the game ends with their current score.
+- If player picks all N cards without repeating themselves, the game ends with their current score.
+
+When game ends:
+- Best score is updated if current score is higher than best score.
+- Current score is zero'd
+- Cards are re-fetched, and set to unpicked.
+
+Components involved:
+
+GameUI
+    title and instructions to game
+    manages current score and best score as states
+
+    CardDeck
+        manages shuffling of cards
+        contains Card components
+
+useEffect: only to fetch the cards upon the first render. That's it for now. 
+Everything else can just be managed with useState
+
