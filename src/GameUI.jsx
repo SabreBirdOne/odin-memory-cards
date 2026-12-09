@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CardDeck from "./CardDeck";
 
 function GameUI() {
   const [score, setScore] = useState(0);
@@ -27,7 +28,7 @@ function GameUI() {
       
       <section className="cardDeckSection">
         <h2>Cards</h2>
-        {/* place the cardDeck functionality here */}
+        <CardDeck />
         <button onClick={addOnePointToScore}>Add Score</button>
         <button onClick={updateBestScore}>Update Best Score</button>
       </section>

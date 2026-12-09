@@ -24,13 +24,15 @@ GameUI
         useEffect: only to fetch the cards upon the first render. That's it for now. 
         contains Card components
 
-    Card component only has image and name. When clicked on, it just sends its ID to CardDeck.
+    Card component only has word and definition. When clicked on, it just sends its ID (or the word itself) to CardDeck.
 
 API used: Merriam-Webster dictionary
 https://www.dictionaryapi.com/products/api-collegiate-dictionary
 
 When CardDeck component mounts:
-- get random words from the pool, save the words as a state variable "word Order"
-- fetch the definitions from API, then save the definitions into a state variable "definitions"
-- then render each card, using "word order" state variable to determine word order, 
-and pass the "definitions" state variable as a prop to each card.
+- get random words from the pool. 
+- fetch the word's definitions from API
+- then save the word-definitions pair into a state variable "words"
+
+The order that the words appear are re-calculated on every re-render of CardDeck, so no state variable 
+needed to keep track of the order.
