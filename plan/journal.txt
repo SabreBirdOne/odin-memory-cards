@@ -20,9 +20,17 @@ GameUI
     manages current score and best score as states
 
     CardDeck
-        manages shuffling of cards
+        manages cards (shuffling, checking cards, updating scores)
+        useEffect: only to fetch the cards upon the first render. That's it for now. 
         contains Card components
 
-useEffect: only to fetch the cards upon the first render. That's it for now. 
-Everything else can just be managed with useState
+    Card component only has image and name. When clicked on, it just sends its ID to CardDeck.
 
+API used: Merriam-Webster dictionary
+https://www.dictionaryapi.com/products/api-collegiate-dictionary
+
+When CardDeck component mounts:
+- get random words from the pool, save the words as a state variable "word Order"
+- fetch the definitions from API, then save the definitions into a state variable "definitions"
+- then render each card, using "word order" state variable to determine word order, 
+and pass the "definitions" state variable as a prop to each card.
