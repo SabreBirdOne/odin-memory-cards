@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { MAX_CARDS, WORD_POOL } from "./cardDeckConfig.js";
 import shuffle from "./shuffleArray.js";
 
@@ -8,33 +8,26 @@ function getRandomWords(count){
     return wordPoolCopy.slice(0, count);
 }
 
+function fetchWords(){
+    let newWords = {};
+    for (const word of getRandomWords(MAX_CARDS)){
+        console.log("fetching definition for word: " + word);
+        // fetch the definitions from the API
+        newWords[word] = `placeholder definition for word ${word}`;
+    }
+    return newWords;
+}
+
 export default function CardDeck(){
 
-    const [words, setWords] = useState({});
+    const [words, setWords] = useState(fetchWords());
 
-    useEffect(() => {
-            console.log("useEffect!")
-
-            console.log("get random words list")
-            let newWordList = getRandomWords(MAX_CARDS);
-            let newWords = {};
-
-            for (const word of newWordList){
-                console.log("fetching definition for word: " + word);
-                // fetch the definitions from the API
-                newWords[word] = `placeholder definition for word ${word}`;
-
-            }
-
-            // save it to the words state variable.
-            setWords(newWords);
-        }, 
-        []
-    );
+    const getNewWords = () => setWords(fetchWords());
 
     return (
         <div>
             {[MAX_CARDS, Object.entries(words)].join(" ")}
+            <button onClick={getNewWords}> Set New Words </button>
         </div>
     )
 }
