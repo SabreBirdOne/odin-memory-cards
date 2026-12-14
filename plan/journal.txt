@@ -21,13 +21,11 @@ GameUI
 
     CardDeck
         manages cards (shuffling, checking cards, updating scores)
-        useEffect: only to fetch the cards upon the first render. That's it for now. 
         contains Card components
 
     Card component only has word and definition. When clicked on, it just sends its ID (or the word itself) to CardDeck.
 
-API used: Merriam-Webster dictionary
-https://www.dictionaryapi.com/products/api-collegiate-dictionary
+
 
 When CardDeck component mounts:
 - get random words from the pool. 
@@ -36,3 +34,8 @@ When CardDeck component mounts:
 
 The order that the words appear are re-calculated on every re-render of CardDeck, so no state variable 
 needed to keep track of the order.
+
+API used: GIPHY
+https://giphy.com/
+
+I'm going to spend a whole commit fixing the code to use giphy images now.

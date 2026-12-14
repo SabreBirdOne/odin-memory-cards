@@ -1,61 +1,59 @@
 import { useState } from "react";
-import { MAX_CARDS, WORD_POOL } from "./cardDeckConfig.js";
+import { MAX_CARDS, KEY } from "./cardDeckConfig.js";
 import shuffle from "./shuffleArray.js";
-import Card from "./Card.jsx";
 
-function getRandomWords(count){
-    let wordPoolCopy = Array.from(WORD_POOL);
-    shuffle(wordPoolCopy); 
-    return wordPoolCopy.slice(0, count);
-}
+const url = "https://api.giphy.com/v1/gifs/trending?api_key="
+            + KEY +
+            "&limit="
+            + MAX_CARDS
+            + "&offset=0&rating=pg-13&bundle=messaging_non_clips";
 
-function fetchWords(){
-    let newWords = [];
-    for (const word of getRandomWords(MAX_CARDS)){
-        console.log("fetching definition for word: " + word);
-        // fetch the definitions from the API
-        newWords.push({
-            word: word,
-            definition: `placeholder definition for word ${word}`,
-            selected: false,
-        })
-    }
-    return newWords;
-}
-
-const initialWords = fetchWords();
 export default function CardDeck(){
 
-    const [words, setWords] = useState(initialWords);
+    const [cardsData, setCardsData] = useState([]);
 
-    const getNewWords = () => setWords(fetchWords());
-
-    const shuffleWords = () => {
-        let newWords = Array.from(words);
-        shuffle(newWords);
-        setWords(newWords);
+    async function fetchNewCards(){
+        try {
+            const response = await fetch(url);
+            const responseJSON = await response.json();
+            return responseJSON.data.map((entry) => {
+                return { 
+                    id: entry.id, 
+                    title: entry.title,
+                    url: entry.url,
+                    selected: false,
+                }
+            });
+        } catch (error) {
+            console.log(error);
+            return [];
+        }
     }
 
-    const cardSelectedHandler = (word) => {
-        console.log(word);
-        shuffleWords();
-        
+    const getNewCards = () => { 
+        fetchNewCards()
+        .then((result) => { setCardsData(result) })
+    };
+
+    const shuffleCards = () => {
+        let shuffledCardsData = Array.from(cardsData);
+        shuffle(shuffledCardsData);
+        setCardsData(shuffledCardsData);
+    }
+
+    const cardSelectedHandler = () => {
+        shuffleCards();
     }
 
     return (
         <div>
-            { words.map((word) => {
-                return <Card 
-                    key={word.word}
-                    word={word.word}
-                    definition={word.definition}
-                    reportSelection={cardSelectedHandler}        
-                    
-                />
+            {
+                cardsData.map((entry) => {
+                    console.log(entry);
                 })
             }
-            <button onClick={shuffleWords}> Shuffle Cards </button>
-            <button onClick={getNewWords}> Set New Words </button>
+            <button onClick={shuffleCards}> Shuffle Cards </button>
+            <button onClick={getNewCards}> Get New Cards </button>
         </div>
     )
 }
