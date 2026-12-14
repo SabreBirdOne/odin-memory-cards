@@ -23,9 +23,10 @@ function fetchWords(){
     return newWords;
 }
 
+const initialWords = fetchWords();
 export default function CardDeck(){
 
-    const [words, setWords] = useState(fetchWords());
+    const [words, setWords] = useState(initialWords);
 
     const getNewWords = () => setWords(fetchWords());
 
@@ -35,6 +36,12 @@ export default function CardDeck(){
         setWords(newWords);
     }
 
+    const cardSelectedHandler = (word) => {
+        console.log(word);
+        shuffleWords();
+        
+    }
+
     return (
         <div>
             { words.map((word) => {
@@ -42,10 +49,11 @@ export default function CardDeck(){
                     key={word.word}
                     word={word.word}
                     definition={word.definition}
-                    reportSelection={ (word)=>{console.log(word)}        
-                    }
+                    reportSelection={cardSelectedHandler}        
+                    
                 />
-            }) }
+                })
+            }
             <button onClick={shuffleWords}> Shuffle Cards </button>
             <button onClick={getNewWords}> Set New Words </button>
         </div>
