@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MAX_CARDS, KEY } from "./cardDeckConfig.js";
 import shuffle from "./shuffleArray.js";
 
@@ -8,27 +8,27 @@ const url = "https://api.giphy.com/v1/gifs/trending?api_key="
             + MAX_CARDS
             + "&offset=0&rating=pg-13&bundle=messaging_non_clips";
 
+async function fetchNewCards(){
+    try {
+        const response = await fetch(url);
+        const responseJSON = await response.json();
+        return responseJSON.data.map((entry) => {
+            return { 
+                id: entry.id, 
+                title: entry.title,
+                url: entry.url,
+                selected: false,
+            }
+        });
+    } catch (error) {
+        console.log(error);
+        return [];
+    }
+}
+
 export default function CardDeck(){
 
     const [cardsData, setCardsData] = useState([]);
-
-    async function fetchNewCards(){
-        try {
-            const response = await fetch(url);
-            const responseJSON = await response.json();
-            return responseJSON.data.map((entry) => {
-                return { 
-                    id: entry.id, 
-                    title: entry.title,
-                    url: entry.url,
-                    selected: false,
-                }
-            });
-        } catch (error) {
-            console.log(error);
-            return [];
-        }
-    }
 
     const getNewCards = () => { 
         fetchNewCards()
@@ -44,6 +44,11 @@ export default function CardDeck(){
     const cardSelectedHandler = () => {
         shuffleCards();
     }
+
+    useEffect(() => {
+        fetchNewCards()
+        .then((result) => { setCardsData(result) })
+    }, []); /* ONLY DURING FIRST MOUNT */
 
     return (
         <div>
