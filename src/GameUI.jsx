@@ -2,12 +2,27 @@ import { useState } from "react";
 import CardDeck from "./CardDeck";
 
 function GameUI() {
-  const [score, setScore] = useState(0);
-  const [bestScore, setBestScore] = useState(0);
+  const [scores, setScores] = useState({
+    current: 0,
+    best: 0
+  });
 
-  const addOnePointToScore =  () => setScore(score => score + 1);
-  const updateBestScore =     () => setBestScore((score) => score > bestScore ? score : bestScore);
-  const resetScore =          () => setScore(0);
+  const addOnePointToScore = () => {
+    setScores((scores) => {
+      return {...scores, current: scores.current + 1} 
+    })
+  }
+
+  const updateBestScore = () => {
+    setScores((scores) => {
+      return {...scores, best: scores.current > scores.best ?
+        scores.current : scores.best} 
+    })
+  }
+
+  const resetScore = () => {
+    setScores((scores) => { return {...scores, current: 0} })
+  }
 
   return (
     <main className="gameUI">
@@ -22,8 +37,8 @@ function GameUI() {
       
       <section className="scoreSection">
         <h2>Score</h2>
-        <p>Current: {score}</p>
-        <p>Best: {bestScore}</p>
+        <p>Current: {scores.current}</p>
+        <p>Best: {scores.best}</p>
       </section>
       
       <section className="cardDeckSection">

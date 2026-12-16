@@ -53,7 +53,6 @@ export default function CardDeck({ addScoreFn, updateBestScoreFn, resetScoreFn})
         const wasSelectedBefore = selectedCard.selected;
         // If card is not selected before, addOnePointToScore
         if (!wasSelectedBefore){
-            console.log("Selected a new card!")
             selectedCard.selected = true;
             addScoreFn();
         }
@@ -63,17 +62,14 @@ export default function CardDeck({ addScoreFn, updateBestScoreFn, resetScoreFn})
             (result, entry) => result && entry.selected,
             true
         )
-        console.log("All cards selected: " + allCardsSelected);
 
         // If card is selected before, or allCardsSelected
         // end the game (resetScore, updateBestScore, getNewCards)
         if (wasSelectedBefore || allCardsSelected){
-            console.log("Game Ends")
             updateBestScoreFn();
             resetScoreFn();
             getNewCards();
         } else {
-            console.log("Game continues")
             setCardsData(newCardData);
         }
         shuffleCards()                
