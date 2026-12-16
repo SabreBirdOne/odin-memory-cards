@@ -5,7 +5,7 @@ export default function Card({ id, title, url, onClickFn }){
             className="card"
             onClick={() => {onClickFn(id)}}
         >
-            <img src={url} />
+            <img src={url} width="200px"/>
             <h3>{title}</h3>
         </div>
     )

@@ -6,7 +6,7 @@ function GameUI() {
   const [bestScore, setBestScore] = useState(0);
 
   const addOnePointToScore =  () => setScore(score => score + 1);
-  const updateBestScore =     () => setBestScore(score > bestScore ? score : bestScore);
+  const updateBestScore =     () => setBestScore((score) => score > bestScore ? score : bestScore);
   const resetScore =          () => setScore(0);
 
   return (
@@ -28,7 +28,11 @@ function GameUI() {
       
       <section className="cardDeckSection">
         <h2>Cards</h2>
-        <CardDeck />
+        <CardDeck 
+          addScoreFn={addOnePointToScore}
+          updateBestScoreFn={updateBestScore}
+          resetScoreFn={resetScore}
+        />
         <button onClick={addOnePointToScore}>Add Score</button>
         <button onClick={updateBestScore}>Update Best Score</button>
       </section>

@@ -27,7 +27,7 @@ async function fetchNewCards(){
     }
 }
 
-export default function CardDeck(){
+export default function CardDeck({ addScoreFn, updateBestScoreFn, resetScoreFn}){
 
     const [cardsData, setCardsData] = useState([]);
 
@@ -43,8 +43,40 @@ export default function CardDeck(){
     }
 
     const cardSelectedHandler = (selectedId) => {
-        console.log(`Card ${cardsData.find((entry) => entry.id === selectedId).title} (${selectedId})`);
-        shuffleCards();
+        // console.log(`Card ${cardsData.find((entry) => entry.id === selectedId).title} (${selectedId})`);
+        
+        let newCardData = Array.from(cardsData);
+        let selectedCard = newCardData.find(
+            (entry) => entry.id === selectedId
+        )
+
+        const wasSelectedBefore = selectedCard.selected;
+        // If card is not selected before, addOnePointToScore
+        if (!wasSelectedBefore){
+            console.log("Selected a new card!")
+            selectedCard.selected = true;
+            addScoreFn();
+        }
+        
+        // If the new card is the last card, end the game
+        const allCardsSelected = newCardData.reduce(
+            (result, entry) => result && entry.selected,
+            true
+        )
+        console.log("All cards selected: " + allCardsSelected);
+
+        // If card is selected before, or allCardsSelected
+        // end the game (resetScore, updateBestScore, getNewCards)
+        if (wasSelectedBefore || allCardsSelected){
+            console.log("Game Ends")
+            updateBestScoreFn();
+            resetScoreFn();
+            getNewCards();
+        } else {
+            console.log("Game continues")
+            setCardsData(newCardData);
+        }
+        shuffleCards()                
     }
 
     useEffect(() => {
