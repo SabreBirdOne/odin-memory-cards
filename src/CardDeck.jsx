@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { MAX_CARDS, KEY } from "./cardDeckConfig.js";
 import shuffle from "./shuffleArray.js";
+import Card from "./Card.jsx";
 
 const url = "https://api.giphy.com/v1/gifs/trending?api_key="
             + KEY +
@@ -16,7 +17,7 @@ async function fetchNewCards(){
             return { 
                 id: entry.id, 
                 title: entry.title,
-                url: entry.url,
+                url: entry.images.original.url,
                 selected: false,
             }
         });
@@ -54,7 +55,12 @@ export default function CardDeck(){
         <div>
             {
                 cardsData.map((entry) => {
-                    console.log(entry);
+                    return <Card 
+                        key={entry.id}
+                        id={entry.id}
+                        title={entry.title}
+                        url={entry.url}
+                    />
                 })
             }
             <button onClick={shuffleCards}> Shuffle Cards </button>
