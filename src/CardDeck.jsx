@@ -42,7 +42,8 @@ export default function CardDeck(){
         setCardsData(shuffledCardsData);
     }
 
-    const cardSelectedHandler = () => {
+    const cardSelectedHandler = (selectedId) => {
+        console.log(`Card ${cardsData.find((entry) => entry.id === selectedId).title} (${selectedId})`);
         shuffleCards();
     }
 
@@ -60,6 +61,7 @@ export default function CardDeck(){
                         id={entry.id}
                         title={entry.title}
                         url={entry.url}
+                        onClickFn={cardSelectedHandler}
                     />
                 })
             }
