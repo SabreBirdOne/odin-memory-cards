@@ -33,6 +33,10 @@ export default function CardDeck({ addScoreFn, updateBestScoreFn, resetScoreFn})
 
     const getNewCards = () => { 
         fetchNewCards()
+        .then((result) => { 
+            shuffle(result);
+            return result;
+         })
         .then((result) => { setCardsData(result) })
     };
 
@@ -77,7 +81,11 @@ export default function CardDeck({ addScoreFn, updateBestScoreFn, resetScoreFn})
 
     useEffect(() => {
         fetchNewCards()
-        .then((result) => { setCardsData(result) })
+        .then((result) => { 
+            shuffle(result);
+            return result;
+         })
+        .then((result) => { setCardsData(result) })        
     }, []); /* ONLY DURING FIRST MOUNT */
 
     return (
